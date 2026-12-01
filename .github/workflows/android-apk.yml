@@ -1,9 +1,8 @@
-# Builds an installable debug APK on every push (and on demand from the Actions tab).
-# Download it from the run's "Artifacts" section.
-name: Android APK
+# Alternative Capacitor/Gradle APK build — manual only (Actions tab → Run workflow).
+# The APK in normal use is built with android-shell/build-apk.sh (no Gradle).
+name: Android APK (Capacitor, manual)
 
 on:
-  push:
   workflow_dispatch:
 
 jobs:
