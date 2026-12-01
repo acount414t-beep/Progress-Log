@@ -1,0 +1,172 @@
+/* Progress Logs additions on top of the Column Log design (legacy.css). */
+
+#root{min-height:100vh;}
+.hidden{display:none !important;}
+
+/* Status lines under import/backup buttons */
+.status-line{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--slate);margin:4px 0;white-space:pre-line;}
+.status-line.err{color:var(--red);}
+
+/* In-app dialogs (replace browser confirm/alert/prompt) */
+.dialog-overlay{z-index:60;align-items:center;}
+.dialog-panel{max-width:400px;}
+.dialog-message{font-size:13.5px;line-height:1.45;white-space:pre-line;color:var(--charcoal);margin:2px 0 12px;}
+.dialog-actions{display:flex;gap:8px;justify-content:flex-end;}
+.dialog-actions .btn{width:auto;min-width:96px;}
+.dialog-choices{display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;}
+.dialog-choice{width:100%;text-align:left;cursor:pointer;border-width:1px;font:inherit;}
+.dialog-choice .site-row-main{display:flex;flex-direction:column;gap:2px;}
+.dialog-choice:active{background:var(--concrete-dk);}
+
+/* Busy overlay for long jobs (backups, Excel with photos) */
+.busy-overlay{z-index:70;align-items:center;}
+.busy-box{
+  background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px;
+  font-family:'IBM Plex Mono',monospace;font-size:12px;display:flex;align-items:center;gap:10px;
+  box-shadow:0 8px 28px rgba(0,0,0,0.18);
+}
+.busy-spinner{
+  width:16px;height:16px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--orange);
+  animation:pl-spin .8s linear infinite;
+}
+@keyframes pl-spin{to{transform:rotate(360deg);}}
+
+/* Toast with an Undo button */
+.toast.with-action{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 14px;}
+.toast:not(.show){pointer-events:none;}
+.toast-action{
+  border:none;background:var(--orange);color:#fff;border-radius:14px;padding:5px 12px;cursor:pointer;
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+}
+
+/* First-run card */
+.welcome-card{border-color:var(--orange);}
+.welcome-actions{display:flex;flex-direction:column;gap:8px;}
+
+/* Photo thumbnails are buttons that open the photo */
+.note-photo-thumb button.thumb-open{all:unset;cursor:zoom-in;display:block;width:100%;height:100%;}
+.note-photo-thumb button.thumb-open img{width:100%;height:100%;object-fit:cover;display:block;}
+.photo-viewer{z-index:65;align-items:center;justify-content:center;padding:12px;background:rgba(10,10,10,0.86);}
+.photo-viewer img{max-width:100%;max-height:calc(100vh - 80px);border-radius:6px;box-shadow:0 8px 28px rgba(0,0,0,0.4);}
+.photo-viewer-bar{position:fixed;top:10px;right:10px;display:flex;gap:8px;}
+.photo-viewer-bar .btn{width:auto;}
+
+/* Survey plot detail box when tapping a point */
+.plot-detail-actions{display:flex;flex-direction:column;gap:6px;margin-top:6px;}
+
+/* Field with tracked times shown as text on narrow screens */
+.inline-help{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--slate);margin:-4px 0 8px;}
+
+/* Make the legacy [hidden] rules apply to React-rendered elements too */
+[hidden]{display:none !important;}
+
+.row-photo-count{font-size:10px;color:var(--slate);margin-left:4px;}
+.backup-reminder{border-color:var(--orange);}
+.auto-backup b{font-weight:600;word-break:break-all;}
+
+/* The map fills most of the window in normal and compact view alike. */
+#mapContainer, #localPlot, body.compact-view #mapContainer, body.compact-view #localPlot {
+  height: max(320px, 70vh);
+}
+
+/* Map point table editor */
+.points-table-wrap{overflow:auto;max-height:60vh;border:1px solid var(--line);border-radius:6px;background:var(--panel);}
+.points-table{border-collapse:collapse;width:100%;min-width:620px;font-size:12px;}
+.points-table th{position:sticky;top:0;background:var(--charcoal);color:var(--concrete);font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:5px 4px;z-index:1;}
+.points-table td{border-bottom:1px solid var(--line);padding:2px;}
+.points-table input{width:100%;min-width:64px;border:1px solid transparent;background:transparent;border-radius:4px;padding:5px 4px;font:inherit;font-family:'IBM Plex Mono',monospace;color:var(--charcoal);}
+.points-table input:focus{border-color:var(--orange);background:#fff;outline:none;}
+.points-table tr.new-row td{background:var(--orange-tint);}
+.points-table .row-delete{border:none;background:none;color:var(--red);font-size:13px;cursor:pointer;padding:4px 6px;}
+
+/* Minimised rig cards */
+.rig-card-tools{display:flex;align-items:center;gap:8px;}
+.rig-collapse{border:1px solid var(--line);background:var(--panel);border-radius:5px;width:28px;height:24px;cursor:pointer;color:var(--slate);font-size:12px;line-height:1;}
+.rig-collapsed{display:grid;grid-template-columns:minmax(0,1.3fr) auto auto minmax(0,1fr) auto;align-items:center;gap:8px;width:100%;text-align:left;cursor:pointer;font:inherit;color:var(--charcoal);padding:10px 12px;}
+.rig-collapsed:active{background:var(--concrete-dk);}
+.rig-collapsed-name{font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rig-collapsed-name .chip{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--orange);flex:none;}
+.rig-collapsed-time{font-family:'IBM Plex Mono',monospace;font-size:13px;font-weight:600;}
+.rig-collapsed-id{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--slate);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right;}
+.rig-collapsed.rig-running .rig-collapsed-time{color:var(--green);}
+
+/* Map toolbar: view drop-down + order toggle */
+.map-view-row{flex-basis:100%;display:flex;gap:6px;align-items:stretch;}
+.map-view-select{flex:1;min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--charcoal);
+  font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:8px 10px;}
+.map-view-row .map-order-toggle{flex:0 0 auto;width:auto;padding:0 12px;}
+.map-tools-below{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px;}
+.map-tools-below .btn{flex:1;min-width:120px;}
+
+/* By day legend: dates are buttons that highlight their columns */
+.legend .legend-day{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:2px 8px 2px 4px;
+  font:inherit;font-size:inherit;color:inherit;display:inline-flex;align-items:center;gap:4px;cursor:pointer;}
+.legend .legend-day small{color:var(--slate);}
+.legend .legend-day.active{border-color:var(--charcoal);background:var(--orange-tint);font-weight:600;}
+.legend .legend-day.dim{opacity:.55;}
+.legend .legend-clear{padding:2px 10px;font-weight:600;}
+.marker-dot.day-highlight{box-shadow:0 0 0 3px #fff,0 0 0 6px #1C1E1B;}
+
+/* Wide windows: app on the left (fixed width), map filling the rest on every tab. */
+body.wide-layout .app-columns{display:flex;align-items:flex-start;min-height:100vh;}
+body.wide-layout .app-left{flex:0 0 580px;width:580px;}
+body.wide-layout header,
+body.wide-layout .site-bar,
+body.wide-layout .tabs,
+body.wide-layout .wrap{max-width:none;}
+.side-map{
+  flex:1;min-width:0;position:sticky;top:0;height:100vh;
+  display:flex;flex-direction:column;gap:0;
+  padding:10px 14px 8px;border-left:1px solid var(--line);background:var(--panel);
+}
+.side-map .map-controls{flex:none;}
+.side-map .map-view-select{font-size:15px;padding:10px 12px;}
+.side-map .map-stage{flex:1;min-height:0;display:flex;flex-direction:column;}
+.side-map #mapContainer,
+.side-map #localPlotWrap{flex:1;min-height:0;height:auto;display:flex;flex-direction:column;position:relative;}
+body .side-map #mapContainer,
+body .side-map #localPlot{height:100%;flex:1;min-height:0;}
+.side-map #pointDetail{position:absolute;left:10px;bottom:10px;z-index:1002;max-width:280px;box-shadow:0 6px 20px rgba(0,0,0,.18);margin:0;}
+.side-map .map-hint{flex:none;margin-top:6px;}
+.side-map-empty{margin:auto;max-width:360px;text-align:center;display:flex;flex-direction:column;gap:10px;}
+
+/* Side map (GPS): slightly smaller markers and labels so close points have more room between them. */
+.side-map .marker-dot{width:15px;height:15px;}
+.side-map .marker-dot .marker-x,.side-map .marker-dot .marker-failed,.side-map .marker-dot .marker-na{font-size:8px;}
+.side-map .leaflet-tooltip.marker-id-label{padding:1px 4px;}
+
+/* Street-map overlay for survey sites */
+.map-view-row{flex-wrap:wrap;}
+.seg-toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel);flex:0 0 auto;}
+.seg-toggle button{border:0;background:transparent;color:var(--slate);font:inherit;font-size:12px;font-weight:600;padding:0 10px;min-height:34px;cursor:pointer;}
+.seg-toggle button + button{border-left:1px solid var(--line);}
+.seg-toggle button.active{background:var(--charcoal);color:#fff;}
+.georef-box{margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:6px;background:var(--panel);font-size:13px;line-height:1.45;}
+.georef-box.bad{border-left-color:#B00020;color:#6b0013;}
+.link-btn{border:0;background:none;padding:4px 0 0;color:var(--orange);font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-decoration:underline;}
+.georef-table{margin-top:6px;border-collapse:collapse;font-size:12px;}
+.georef-table th,.georef-table td{padding:3px 12px 3px 0;text-align:left;border-bottom:1px solid var(--line);}
+.georef-table td:last-child{font-family:'IBM Plex Mono',monospace;text-align:right;}
+.georef-table tr.worst td{color:#B00020;font-weight:600;}
+.ref-marker .ref-diamond{width:10px;height:10px;margin:2px;transform:rotate(45deg);border:2px solid #1C1E1B;background:#fff;box-shadow:0 0 0 1px #fff;}
+.leaflet-tooltip.ref-label{background:rgba(255,255,255,.9);border:1px solid #1C1E1B;border-radius:3px;box-shadow:none;padding:0 4px;font:600 11px 'IBM Plex Mono',monospace;color:#1C1E1B;}
+.leaflet-tooltip.ref-label::before{display:none;}
+.template-list{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+.template-list .export-btn{text-align:left;width:100%;}
+.auto-backup-error{color:#B00020;font-weight:600;}
+
+/* Phases */
+.group-list-section + .group-list-section{margin-top:12px;}
+.eye-btn{flex:0 0 auto;width:36px;height:36px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--slate);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+.eye-btn.on{color:#D9480F;border-color:#D9480F;}
+.group-row.phase-off .group-row-name{opacity:.55;}
+.seg-toggle.seg-wide{display:flex;width:100%;}
+.seg-toggle.seg-wide button{flex:1;min-height:40px;}
+
+/* Web app (PWA) */
+.pwa-banner{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:3000;display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:min(560px, calc(100vw - 24px));padding:10px 12px;background:#1C1E1B;color:#fff;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px;}
+.pwa-banner > span{flex:1 1 220px;}
+.pwa-banner .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4);}
+.pwa-banner.pwa-install{position:static;transform:none;margin:0 0 12px;max-width:none;}
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);}
+.wrap{padding-bottom:calc(16px + env(safe-area-inset-bottom));}

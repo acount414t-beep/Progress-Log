@@ -1,0 +1,15 @@
+node_modules/
+dist/
+release/
+*.log
+.DS_Store
+android/app/build/
+android/build/
+android/.gradle/
+android/app/src/main/assets/public/
+dist-android/
+android-shell/out/
+
+# Android signing key — never commit (keep your own safe copy; Android only accepts updates signed with it)
+android-shell/progresslogs-release.keystore
+android-shell/keystore-password.txt

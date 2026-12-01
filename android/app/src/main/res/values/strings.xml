@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Progress Logs</string>
+    <string name="title_activity_main">Progress Logs</string>
+    <string name="package_name">com.progresslogs.app</string>
+    <string name="custom_url_scheme">com.progresslogs.app</string>
+</resources>

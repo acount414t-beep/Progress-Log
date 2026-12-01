@@ -1,0 +1,86 @@
+{
+  "name": "progress-logs",
+  "productName": "Progress Logs",
+  "private": true,
+  "version": "1.0.12",
+  "description": "Offline production log for column sites — Windows and Android",
+  "author": "Progress Logs",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "preview": "vite preview",
+    "electron": "vite build && electron .",
+    "dist:win": "vite build && electron-builder --win",
+    "dist:win-dir": "vite build && electron-builder --win --dir",
+    "android:sync": "vite build && cap sync android",
+    "android:open": "cap open android",
+    "apk": "bash android-shell/build-apk.sh"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.6.8",
+    "@capacitor/core": "7.6.8",
+    "@capacitor/filesystem": "7.1.8",
+    "@capacitor/share": "7.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.6.8",
+    "@types/leaflet": "^1.9.23",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "dexie": "^4.4.7",
+    "dexie-react-hooks": "^4.4.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "exceljs": "^4.4.0",
+    "fake-indexeddb": "^6.2.8",
+    "fflate": "^0.8.3",
+    "jsdom": "^31.0.1",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.9",
+    "leaflet": "^1.9.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2",
+    "workbox-window": "^7.4.1",
+    "zustand": "^5.1.0"
+  },
+  "build": {
+    "appId": "com.progresslogs.app",
+    "productName": "Progress Logs",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json",
+      "!node_modules/@capacitor/android/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    },
+    "asar": true
+  }
+}

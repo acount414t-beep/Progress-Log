@@ -1,0 +1,7 @@
+{
+  "appId": "com.progresslogs.app",
+  "appName": "Progress Logs",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false },
+  "server": { "androidScheme": "https" }
+}
