@@ -257,7 +257,8 @@ export function createMapModel(input: MapInput) {
     return placed
       .map((p) => {
         const e = entry(p.itemId);
-        const time = e ? new Date(e.installationStart || e.recordDate || e.createdAt).getTime() : NaN;
+        // Batch-logged columns (Log Multiple) have no build time, so they're left out of the arrows until one is added.
+        const time = e && !(e.quick && !e.installationStart) ? new Date(e.installationStart || e.recordDate || e.createdAt).getTime() : NaN;
         return { p, time };
       })
       .filter((x) => Number.isFinite(x.time))

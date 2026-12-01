@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { MapPoint, SitePlan } from '../../db/types';
 import { parseSitePlanCsv } from '../../domain/csvImports';
 import { MAP_VIEW_DESCRIPTIONS, isPlaced, type MapView } from '../../domain/map';
@@ -16,7 +16,8 @@ import { goTab } from '../../state/ui';
 import { updateSiteState } from '../../db/repo';
 import { georefSummary } from '../../domain/georef';
 import { SurveyPlot } from './SurveyPlot';
-import { applyPointGroup, setPhaseVisible, highlightedIds, MAP_VIEWS, orderActive, resolvedView, saveGroups, savePlan, selectIntoProduction, useMapUi } from './mapState';
+import { MultiLogPanel } from './MultiLog';
+import { applyPointGroup, setPhaseVisible, startMultiLog, highlightedIds, MAP_VIEWS, orderActive, resolvedView, saveGroups, savePlan, selectIntoProduction, useMapUi } from './mapState';
 
 function Legend() {
   const { mapModel: model } = useSiteData();
@@ -340,7 +341,7 @@ function SitePlanCard() {
 /** The map itself with its view drop-down, Order and zoom: in the Map card, or in the side panel on wide screens. */
 export function MapStage({ visible, side = false }: { visible: boolean; side?: boolean }) {
   // mapModel/geoMapModel leave out phases that are switched off; fullModel is the whole plan (for saving).
-  const { siteId, site, model: fullModel, mapModel: plotModel, geoMapModel: geoModel, georef, state, noun } = useSiteData();
+  const { siteId, site, model: fullModel, mapModel: plotModel, geoMapModel: geoModel, georef, state, noun, columns } = useSiteData();
   // Survey site with a usable control fit: the user can flip between the exact plot and the street map.
   const overlay = !!geoModel && state.geoOverlay;
   const model = overlay ? geoModel! : plotModel;
@@ -351,6 +352,20 @@ export function MapStage({ visible, side = false }: { visible: boolean; side?: b
   const [hidden, setHidden] = useState(false);
   const view = resolvedView(ui);
   const select = (id: string) => selectIntoProduction(id, site, state.timers, state.drafts);
+  // Log Multiple: tap to add/remove; points already logged can't be picked.
+  const loggedIds = useMemo(() => new Set(columns.map((c) => normKey(c.itemId))), [columns]);
+  const toggleMultiPoint = (id: string) => {
+    const ml = useMapUi.getState().multiLog;
+    if (!ml) return;
+    const k = normKey(id);
+    if (ml.ids.some((x) => normKey(x) === k)) { useMapUi.setState({ multiLog: { ids: ml.ids.filter((x) => normKey(x) !== k) } }); return; }
+    if (loggedIds.has(k)) { toast(`${id} is already logged`); return; }
+    useMapUi.setState({ multiLog: { ids: [...ml.ids, id] } });
+  };
+  const multiSel = useMemo(() => (ui.multiLog ? new Set(ui.multiLog.ids.map(normKey)) : null), [ui.multiLog]);
+  const selecting = ui.groupBuild?.selected || multiSel;
+  const tapPoint = (id: string) => (ui.multiLog ? toggleMultiPoint(id) : ui.groupBuild ? toggleGroupPoint(id) : useMapUi.setState({ detailId: id }));
+
   const toggleGroupPoint = (id: string) => {
     const gb = useMapUi.getState().groupBuild;
     if (!gb) return;
@@ -418,10 +433,9 @@ export function MapStage({ visible, side = false }: { visible: boolean; side?: b
         {survey ? (
           model.placed.length > 0 && (
             <div id="localPlotWrap">
-              <SurveyPlot model={model} view={view} order={orderActive(ui)} highlight={highlight} groupSelected={ui.groupBuild?.selected || null}
-                placing={!!ui.placingId} resetNonce={fitNonce} zoomCmd={zoomCmd} onHiddenLabels={setHidden}
+              <SurveyPlot model={model} view={view} order={orderActive(ui)} highlight={highlight} groupSelected={selecting} placing={!!ui.placingId} resetNonce={fitNonce} zoomCmd={zoomCmd} onHiddenLabels={setHidden}
                 pixelSize={side} markerScale={side ? 0.85 : 1}
-                onTap={(id) => (ui.groupBuild ? toggleGroupPoint(id) : useMapUi.setState({ detailId: id }))}
+                onTap={tapPoint}
                 onPlace={(x, y) => void place({ x, y })} />
               {detail && (
                 <div id="pointDetail">
@@ -437,9 +451,9 @@ export function MapStage({ visible, side = false }: { visible: boolean; side?: b
             </div>
           )
         ) : (
-          <LeafletMap model={model} view={view} order={orderActive(ui)} highlight={highlight} groupSelected={ui.groupBuild?.selected || null} noun={noun}
+          <LeafletMap model={model} view={view} order={orderActive(ui)} highlight={highlight} groupSelected={selecting} noun={noun}
             placing={!!ui.placingId} fitNonce={fitNonce} zoomCmd={zoomCmd} visible={visible} onHiddenLabels={setHidden}
-            onPointTap={(p) => toggleGroupPoint(p.itemId)} onSelect={select}
+            onPointTap={(p) => tapPoint(p.itemId)} onSelect={select}
             onEditPoint={(id) => { useMapUi.setState({ pointForm: id }); if (side) goTab('map'); }} onPlace={(lat, lng) => void place({ lat, lng })}
             refs={overlay ? fullModel.plan.control?.filter((c) => c.ref).map((c) => ({ id: c.id, lat: c.lat, lng: c.lng })) : undefined} />
         )}
@@ -483,9 +497,11 @@ export function MapView({ active, wide }: { active: boolean; wide: boolean }) {
         ? <div className="csv-hint">The map is on the right. Change the view and zoom there; tap dates above to highlight them.</div>
         : <MapStage visible={active} />}
       <div className="map-tools-below">
-        {!ui.groupBuild && <button type="button" className="btn btn-ghost btn-sm" onClick={() => useMapUi.setState({ groupBuild: { id: null, name: '', kind: 'standard', selected: new Set() }, pointForm: null, placingId: null, detailId: null })}>+ Make Group</button>}
-        {ui.pointForm === null && <button type="button" className="btn btn-ghost btn-sm" onClick={() => useMapUi.setState({ pointForm: '', groupBuild: null, placingId: null })}>+ Add Point</button>}
+        {!ui.multiLog && <button type="button" className="btn btn-ghost btn-sm" onClick={() => startMultiLog()}>✓ Log Multiple</button>}
+        {!ui.groupBuild && <button type="button" className="btn btn-ghost btn-sm" onClick={() => useMapUi.setState({ groupBuild: { id: null, name: '', kind: 'standard', selected: new Set() }, multiLog: null, pointForm: null, placingId: null, detailId: null })}>+ Make Group</button>}
+        {ui.pointForm === null && <button type="button" className="btn btn-ghost btn-sm" onClick={() => useMapUi.setState({ pointForm: '', groupBuild: null, multiLog: null, placingId: null })}>+ Add Point</button>}
       </div>
+      <MultiLogPanel />
       <GroupBuilder />
       {ui.pointForm !== null && <PointForm key={ui.pointForm || 'new'} />}
       {model.groups.length > 0 && (

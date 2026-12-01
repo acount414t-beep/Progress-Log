@@ -80,6 +80,14 @@ export async function addColumn(siteId: string, input: ColumnInput, photos: Draf
   return rec;
 }
 
+/** Log several columns in one go (Log Multiple). All saved together or none. */
+export async function addColumnsBatch(siteId: string, inputs: ColumnInput[]): Promise<ColumnRecord[]> {
+  const now = nowIso();
+  const recs: ColumnRecord[] = inputs.map((input) => ({ waterCut: null, recordDate: now, createdAt: now, ...input, photoIds: [], id: newId('col'), siteId, updatedAt: now }));
+  await db.columns.bulkPut(recs);
+  return recs;
+}
+
 /** Update a column and its photo list (new photos saved, removed ones deleted). */
 export async function updateColumnWithPhotos(rec: ColumnRecord, changes: Partial<ColumnRecord>, photos: DraftPhoto[]) {
   const now = nowIso();

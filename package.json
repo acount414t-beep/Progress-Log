@@ -2,7 +2,7 @@
   "name": "progress-logs",
   "productName": "Progress Logs",
   "private": true,
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "Offline production log for column sites — Windows and Android",
   "author": "Progress Logs",
   "main": "electron/main.cjs",

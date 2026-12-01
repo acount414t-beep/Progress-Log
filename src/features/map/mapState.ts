@@ -24,6 +24,8 @@ interface MapUi {
   highlightDays: string[];
   /** Building or editing a production group: selected IDs are lower-case. */
   groupBuild: { id: string | null; name: string; kind: 'standard' | 'phase'; selected: Set<string> } | null;
+  /** Log Multiple: points tapped on the map, in tap order. */
+  multiLog: { ids: string[] } | null;
   /** Hand-added point waiting for a tap on the map. */
   placingId: string | null;
   /** Point form: null closed, '' adding, otherwise editing that ID. */
@@ -35,7 +37,7 @@ interface MapUi {
 
 export const useMapUi = create<MapUi>(() => ({
   view: 'day', showOrder: false, highlightDays: [],
-  groupBuild: null, placingId: null, pointForm: null, detailId: null, unplacedOpen: true,
+  groupBuild: null, multiLog: null, placingId: null, pointForm: null, detailId: null, unplacedOpen: true,
 }));
 
 export const resolvedView = (s: Pick<MapUi, 'view'>): MapView => s.view;
@@ -97,4 +99,9 @@ export function selectIntoProduction(itemId: string, site: Site | null, timers: 
     el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }, 120);
   toast(`${itemId} loaded into Production — ${rigName || 'Details'}`);
+}
+
+/** Start Log Multiple (from the Map or Production tab): tap points on the map, then log them all at once. */
+export function startMultiLog() {
+  useMapUi.setState({ multiLog: { ids: [] }, groupBuild: null, pointForm: null, placingId: null, detailId: null });
 }

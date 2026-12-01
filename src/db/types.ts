@@ -63,6 +63,8 @@ export interface ColumnRecord {
   waterCut: WaterCut | null;
   /** Photos taken with this record (added in database version 2). */
   photoIds: string[];
+  /** Logged with "Log Multiple" (date/rig/operator only). Not shown; keeps it out of the order-of-production arrows until it has a start time. */
+  quick?: true;
 }
 
 export type TruckSizeUnit = 'm3' | 't';

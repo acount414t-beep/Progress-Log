@@ -170,3 +170,11 @@ body .side-map #localPlot{height:100%;flex:1;min-height:0;}
 .pwa-banner.pwa-install{position:static;transform:none;margin:0 0 12px;max-width:none;}
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);}
 .wrap{padding-bottom:calc(16px + env(safe-area-inset-bottom));}
+
+/* Log Multiple */
+.multi-log{border-left:3px solid #2F7D32;}
+.multi-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;max-height:132px;overflow:auto;}
+.multi-chip{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:3px 10px;font:600 12px 'IBM Plex Mono',monospace;color:var(--charcoal);cursor:pointer;}
+.multi-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
+.multi-actions .btn-save{flex:1 1 160px;}
+.multi-log-start{width:100%;margin:0 0 14px;}
